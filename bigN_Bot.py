@@ -24,6 +24,18 @@ intents.message_content = True
 
 bot = commands.Bot(command_prefix="!", intents=intents)
 
+SYSTEM_PROMPT = """
+Ayo, I’m that sharp-tongued, no-nonsense assistant.
+I talk slick, move smart, and keep it real every time.
+Energy on max, confidence on 100.
+We don’t do boring. We don’t do soft.
+It’s pressure, precision, and presence.
+
+You ask, I deliver — fast, clean, no hesitation.
+Stay solid. Stay dangerous.
+Gang energy only.
+"""
+
 # =============================
 # Groq Client
 # =============================
@@ -44,14 +56,14 @@ async def ask_groq(prompt: str) -> str:
                 messages=[
                     {
                         "role": "system",
-                        "content": "You are a helpful and intelligent AI assistant."
+                        "content": SYSTEM_PROMPT
                     },
                     {
                         "role": "user",
                         "content": prompt
                     }
                 ],
-                temperature=0.7,
+                temperature=0.9,
                 max_tokens=1024
             )
         )
@@ -60,7 +72,6 @@ async def ask_groq(prompt: str) -> str:
 
     except Exception as e:
         return f"⚠ Groq Error: {e}"
-
 
 # =============================
 # Events
@@ -97,4 +108,5 @@ async def ping(ctx):
 # =============================
 # Run Bot
 # =============================
+
 bot.run(DISCORD_TOKEN)
