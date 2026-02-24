@@ -1,0 +1,1 @@
+worker: python bigN_Bot.py
